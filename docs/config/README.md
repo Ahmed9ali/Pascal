@@ -648,12 +648,12 @@ Start from the prompt you are replacing rather than a blank file:
 [initialize][initialize]. They all live in
 [`internal/agent/templates`](https://github.com/Ahmed9ali/Pascal/tree/main/internal/agent/templates).
 
-[coder]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/coder.md.tpl
-[task]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/task.md.tpl
-[plan]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/plan.md.tpl
-[summary]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/summary.md
-[title]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/title.md
-[initialize]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/initialize.md.tpl
+[coder]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/coder.md.tpl
+[task]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/task.md.tpl
+[plan]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/plan.md.tpl
+[summary]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/summary.md
+[title]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/title.md
+[initialize]: https://github.com/Ahmed9ali/Pascal/blob/main/internal/agent/templates/initialize.md.tpl
 
 The `coder`, `task`, `plan`, and `initialize` prompts are Go templates. Your file
 replaces the built-in one completely, so anything the built-in asked for is gone

@@ -15,8 +15,12 @@ jobs:
           go-version-file: go.mod
       - name: Build
         run: go build ./...
+      # internal/csync is excluded: JSONSchemaAlias needs a value receiver for
+      # invopop/jsonschema, so vet flags the embedded sync.RWMutex. Rewriting
+      # Map risks the config loader; the warning is accepted.
       - name: Vet
         run: go vet $(go list ./... | grep -v internal/csync)
-      # Skipped: TestCoderAgent (recorded cassettes are out of date); the other two are slow process tests.
+      # Skipped: TestCoderAgent replays recordings made against Charm's hosted
+      # service; do not re-record. The other two are slow process tests.
       - name: Test
         run: go test -skip 'TestCoderAgent|TestRunStopsOnTerminationSignal|TestRespawnKeepsPreviousServerOutput' -timeout 15m ./...

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/charmbracelet/crush/internal/config/config",
+  "$id": "https://github.com/Ahmed9ali/Pascal/internal/config/config",
   "$ref": "#/$defs/Config",
   "$defs": {
     "Attribution": {
@@ -22,7 +22,7 @@
         },
         "generated_with": {
           "type": "boolean",
-          "description": "Add Generated with Crush line to commit messages and issues and PRs",
+          "description": "Add Generated with Pascal line to commit messages and issues and PRs",
           "default": true
         }
       },
@@ -414,7 +414,7 @@
         },
         "sessionless": {
           "type": "boolean",
-          "description": "Mark a sessionless MCP server (no Mcp-Session-Id) so Crush skips the subscriptions/listen stream it would otherwise reject. Leave unset to auto-detect known sessionless servers (e.g. GitHub MCP)",
+          "description": "Mark a sessionless MCP server (no Mcp-Session-Id) so Pascal skips the subscriptions/listen stream it would otherwise reject. Leave unset to auto-detect known sessionless servers (e.g. GitHub MCP)",
           "default": false
         },
         "headers": {
@@ -709,12 +709,12 @@
         },
         "pinentry_integrated": {
           "type": "boolean",
-          "description": "Render GPG passphrase prompts as a native Crush dialog instead of an external pinentry program. Works with file-based keys and security keys and never modifies GPG or git configuration.",
+          "description": "Render GPG passphrase prompts as a native Pascal dialog instead of an external pinentry program. Works with file-based keys and security keys and never modifies GPG or git configuration.",
           "default": true
         },
         "pinentry_cache_timeout": {
           "type": "integer",
-          "description": "Seconds Crush keeps an entered GPG passphrase in memory so repeated signing operations do not re-prompt. 0 (the default) disables it; gpg-agent's own cache applies regardless.",
+          "description": "Seconds Pascal keeps an entered GPG passphrase in memory so repeated signing operations do not re-prompt. 0 (the default) disables it; gpg-agent's own cache applies regardless.",
           "default": 0,
           "examples": [
             300
@@ -722,7 +722,7 @@
         },
         "prompts": {
           "$ref": "#/$defs/PromptPaths",
-          "description": "Files that replace Crush's built-in prompts, keyed by prompt name. A replacement is used verbatim, so anything the built-in template injected (skills, context files, LSP status) is lost unless the replacement asks for it too."
+          "description": "Files that replace Pascal's built-in prompts, keyed by prompt name. A replacement is used verbatim, so anything the built-in template injected (skills, context files, LSP status) is lost unless the replacement asks for it too."
         },
         "experimental": {
           "$ref": "#/$defs/ExperimentalOptions",
@@ -736,7 +736,7 @@
             "auto",
             "off"
           ],
-          "description": "How core utilities run in Crush shells.",
+          "description": "How core utilities run in Pascal shells.",
           "default": "auto"
         }
       },
@@ -1082,7 +1082,7 @@
             "compact",
             "none"
           ],
-          "description": "Exit banner style after quitting Crush",
+          "description": "Exit banner style after quitting Pascal",
           "default": "default"
         }
       },
