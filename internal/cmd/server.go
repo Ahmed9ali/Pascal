@@ -32,13 +32,13 @@ var serverCmd = &cobra.Command{
 Usage:
 
   # Serve over HTTP
-  crush server --host http://127.0.0.1:8080
+  pascal server --host http://127.0.0.1:8080
 
   # Serve over TCP
-  crush server --host tcp://127.0.0.1:8080
+  pascal server --host tcp://127.0.0.1:8080
 
   # Serve over a Unix socket (default)
-  crush server --host unix:///tmp/crush.sock
+  pascal server --host unix:///tmp/pascal.sock
 
 While the server is running, browse the HTTP API docs at /v1/docs/
 (e.g. http://127.0.0.1:8080/v1/docs/). The OpenAPI 3.1 spec is served

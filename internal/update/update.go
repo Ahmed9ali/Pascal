@@ -12,7 +12,7 @@ import (
 )
 
 const (
-	githubApiUrl = "https://api.github.com/repos/charmbracelet/crush/releases/latest"
+	githubApiUrl = "https://api.github.com/repos/Ahmed9ali/Pascal/releases/latest"
 	userAgent    = "pascal/1.0"
 )
 

@@ -31,16 +31,16 @@ If no argument is given, a list of logged-in platforms will be shown.
 Available platforms are: hyper, copilot, openai (chatgpt), grok (xai).`,
 	Example: `
 # Sign out from Charm Hyper
-crush logout hyper
+pascal logout hyper
 
 # Sign out from GitHub Copilot
-crush logout copilot
+pascal logout copilot
 
 # Sign out from your ChatGPT (OpenAI) account
-crush logout openai
+pascal logout openai
 
 # Sign out from your Grok (xAI) account
-crush logout grok
+pascal logout grok
   `,
 	ValidArgs: []cobra.Completion{
 		"hyper",

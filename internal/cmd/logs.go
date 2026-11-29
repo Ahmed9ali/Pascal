@@ -72,7 +72,7 @@ var logsCmd = &cobra.Command{
 			return os.IsNotExist(err)
 		})
 		if len(logsFiles) == 0 {
-			log.Warn("Looks like you are not in a crush project. No logs found.")
+			log.Warn("Looks like you are not in a pascal project. No logs found.")
 			return nil
 		}
 

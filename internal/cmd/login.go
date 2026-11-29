@@ -24,19 +24,19 @@ var loginCmd = &cobra.Command{
 	Available platforms are: hyper, copilot, openai (chatgpt), grok (xai).`,
 	Example: `
 	# Authenticate with Charm Hyper
-	crush login
+	pascal login
 
 	# Authenticate with GitHub Copilot
-	crush login copilot
+	pascal login copilot
 
 	# Authenticate with a ChatGPT (OpenAI) account
-	crush login openai
+	pascal login openai
 
 	# Authenticate with a Grok (xAI) account
-	crush login grok
+	pascal login grok
 
 	# Force re-authentication even if already logged in
-	crush login -f copilot
+	pascal login -f copilot
 	`,
 	ValidArgs: []cobra.Completion{
 		"hyper",

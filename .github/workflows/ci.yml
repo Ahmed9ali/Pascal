@@ -16,6 +16,7 @@ jobs:
       - name: Build
         run: go build ./...
       - name: Vet
-        run: go vet ./... || true
+        run: go vet $(go list ./... | grep -v internal/csync)
+      # Skipped: TestCoderAgent (recorded cassettes are out of date); the other two are slow process tests.
       - name: Test
         run: go test -skip 'TestCoderAgent|TestRunStopsOnTerminationSignal|TestRespawnKeepsPreviousServerOutput' -timeout 15m ./...

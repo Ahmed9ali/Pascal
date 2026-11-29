@@ -43,7 +43,7 @@ func runSSHAskpass(ctx context.Context, args []string) error {
 		// OpenSSH aborts the authentication attempt when askpass exits
 		// non-zero, which is the correct outcome for a cancelled or
 		// unanswered prompt.
-		return fmt.Errorf("crush: ssh askpass: %w", err)
+		return fmt.Errorf("pascal: ssh askpass: %w", err)
 	}
 
 	fmt.Fprintln(os.Stdout, secret)
