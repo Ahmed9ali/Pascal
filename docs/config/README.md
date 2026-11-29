@@ -646,7 +646,7 @@ the other sessions in that directory first.
 Start from the prompt you are replacing rather than a blank file:
 [coder][coder], [task][task], [plan][plan], [summary][summary], [title][title],
 [initialize][initialize]. They all live in
-[`internal/agent/templates`](https://github.com/charmbracelet/crush/tree/main/internal/agent/templates).
+[`internal/agent/templates`](https://github.com/Ahmed9ali/Pascal/tree/main/internal/agent/templates).
 
 [coder]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/coder.md.tpl
 [task]: https://github.com/charmbracelet/crush/blob/main/internal/agent/templates/task.md.tpl
@@ -772,7 +772,6 @@ to Bash-based config.
 
 ```jsonc
 {
-  "$schema": "https://charm.land/crush.json",
   "providers": {
     "anthropic": { "api_key": "$ANTHROPIC_API_KEY" },
   },

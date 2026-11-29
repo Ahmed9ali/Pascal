@@ -366,7 +366,6 @@ user-invocable: true
 
 ```json
 {
-  "$schema": "https://charm.land/crush.json",
   "models": {},
   "providers": {},
   "mcp": {},
