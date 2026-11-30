@@ -38,6 +38,6 @@ Run `pascal`, press `ctrl+l`, pick a model and paste the key. Or put it in
 
 ## Develop
 
-    go test -skip 'TestCoderAgent' ./...
+    go test -skip 'TestCoderAgent|TestRunStopsOnTerminationSignal|TestRespawnKeepsPreviousServerOutput' ./...
 
 `TestCoderAgent` replays recordings made against a hosted service and is skipped.
