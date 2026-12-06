@@ -525,6 +525,10 @@ type UI struct {
 	// animClock drives every spinner, in the transcript and the chrome.
 	animClock      animClock
 	shimmerRunning bool
+	tabs    []tabEntry
+	tabHits []tabHit
+	pendingClose string
+	tabFirst     map[string]string
 
 	// hyperCredits is the remaining Hyper credits as last fetched from
 	// the /v1/credits endpoint. It is nil when no fetch has reported a
@@ -1326,6 +1330,12 @@ func (m *UI) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			return m, tea.Batch(cmds...)
 		}
 
+		if cmd, handled := m.handleTabClick(msg); handled {
+			if cmd != nil {
+				cmds = append(cmds, cmd)
+			}
+			return m, tea.Batch(cmds...)
+		}
 		// Route clicks to inline editors that support mouse interaction.
 		if m.activeInline != nil {
 			if selectable, ok := m.activeInline.(dialog.MouseSelectableEditor); ok &&
@@ -3852,6 +3862,7 @@ func (m *UI) Draw(scr uv.Screen, area uv.Rectangle) *tea.Cursor {
 
 	// Clear the screen first
 	screen.Clear(scr)
+	m.drawTabs(scr)
 
 	switch m.state {
 	case uiOnboarding:
@@ -4648,6 +4659,9 @@ func (m *UI) generateLayout(w, h int) uiLayout {
 	appRect.Min.Y += 1
 	appRect.Max.Y -= 1
 	helpRect.Min.Y -= 1
+	if m.state == uiChat || len(m.tabs) > 0 {
+		appRect.Min.Y += 1 // gap under the tab row
+	}
 	appRect.Min.X += 1
 	appRect.Max.X -= 1
 
@@ -5619,6 +5633,14 @@ func (m *UI) sendMessageInternal(content string, hidden bool, attachments ...mes
 	// A queued prompt belongs in the queue pill and keeps the running
 	// turn's spinner and clock. A fresh turn gets its own, from now.
 	sessionID := m.currentSessionID()
+	if !hidden && sessionID != "" {
+		if m.tabFirst == nil {
+			m.tabFirst = map[string]string{}
+		}
+		if _, ok := m.tabFirst[sessionID]; !ok {
+			m.tabFirst[sessionID] = content
+		}
+	}
 	queued := m.turnInFlight(sessionID)
 	// Loading an idle session freezes ghost spinners; sending unfreezes.
 	m.animClock.frozen = false
