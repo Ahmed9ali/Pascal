@@ -188,11 +188,8 @@ func (m *UI) handleTabClick(msg tea.MouseClickMsg) (tea.Cmd, bool) {
 
 // tabTitleFor prefers the generated title, then the first message sent.
 func (m *UI) tabTitleFor(id, title string) string {
-	switch title {
-	case "", "New Session", "Untitled Session":
-		if first, ok := m.tabFirst[id]; ok && strings.TrimSpace(first) != "" {
-			return first
-		}
+	if first, ok := m.tabFirst[id]; ok && strings.TrimSpace(first) != "" {
+		return first
 	}
 	return title
 }
